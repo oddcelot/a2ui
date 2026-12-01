@@ -227,6 +227,9 @@ yarn workspace @a2ui/solid build      # preserved-JSX source, types and compiled
 yarn workspace @a2ui/solid test       # type check and unit tests
 yarn workspace @a2ui/solid lint
 yarn workspace @a2ui/solid format:check
+yarn workspace @a2ui/solid-explorer dev   # gallery of the basic catalog examples
 ```
+
+The explorer (`a2ui_explorer/`) renders every v1.0 and v0.9 basic catalog example and a demo of Solid components. It can stream the components one by one and show the fallbacks.
 
 Tests use Vitest with jsdom and Solid's development build. Solid applies writes at its next flush, so tests call `flush()` from `solid-js` after changing state, and wait for Lit elements to update before they assert.

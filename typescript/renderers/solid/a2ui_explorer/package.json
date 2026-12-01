@@ -1,0 +1,84 @@
+{
+  "name": "@a2ui/solid-explorer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A2UI Solid Explorer: a gallery of the basic catalog examples rendered with @a2ui/solid",
+  "type": "module",
+  "scripts": {
+    "dev": "wireit",
+    "build": "wireit",
+    "test": "node -e \"console.log('Workspace has no tests.')\"",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "format": "prettier --ignore-path ../../../../.prettierignore --write .",
+    "format:check": "prettier --ignore-path ../../../../.prettierignore --check .",
+    "clean": "wireit"
+  },
+  "wireit": {
+    "copy-sandbox": {
+      "command": "rm -rf public/a2ui-sandbox && mkdir -p public && cp -R ../../../catalogs/mcp/dist/sandbox public/a2ui-sandbox",
+      "dependencies": [
+        "../../../catalogs/mcp:build"
+      ],
+      "files": [
+        "../../../catalogs/mcp/dist/sandbox/**"
+      ],
+      "output": [
+        "public/a2ui-sandbox/**"
+      ]
+    },
+    "_build-deps": {
+      "dependencies": [
+        "../:build",
+        "../../markdown-it:build",
+        "../../../catalogs/mcp:build",
+        "copy-sandbox"
+      ]
+    },
+    "dev": {
+      "command": "vite",
+      "service": true,
+      "dependencies": [
+        "_build-deps"
+      ]
+    },
+    "build": {
+      "command": "tsc --noEmit && vite build",
+      "dependencies": [
+        "_build-deps"
+      ],
+      "files": [
+        "src/**/*",
+        "index.html",
+        "tsconfig.json",
+        "vite.config.ts"
+      ],
+      "output": [
+        "dist/**"
+      ]
+    },
+    "clean": {
+      "command": "rm -rf dist .wireit public/a2ui-sandbox"
+    }
+  },
+  "dependencies": {
+    "@a2ui/catalog-mcp": "workspace:*",
+    "@a2ui/markdown-it": "workspace:*",
+    "@a2ui/solid": "workspace:*",
+    "@a2ui/web_core": "workspace:*",
+    "@solidjs/web": "^2.0.4",
+    "solid-js": "^2.0.4",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.1",
+    "eslint": "^10.4.1",
+    "prettier": "^3.8.4",
+    "typescript": "6.0.3",
+    "vite": "^8.0.16",
+    "wireit": "^0.15.0-pre.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

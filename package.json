@@ -14,6 +14,7 @@
     "typescript/renderers/angular/*",
     "typescript/renderers/lit/*",
     "typescript/renderers/react/*",
+    "typescript/renderers/solid/*",
     "samples/agent/node/*",
     "samples/client/angular",
     "samples/client/angular/projects/*",

@@ -62,4 +62,5 @@ export default [
       'n/no-unpublished-import': 'off',
     },
   },
+  {ignores: ['a2ui_explorer/**']},
 ];
