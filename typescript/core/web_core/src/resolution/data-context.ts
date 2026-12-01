@@ -23,6 +23,7 @@ import {
   getValue,
   setValue,
   peekValue,
+  batchWrite,
 } from '../reactivity/signals.js';
 import {z} from 'zod';
 import {DataModel, DataSubscription} from '../state/data-model.js';
@@ -51,6 +52,7 @@ import {assertFunctionPermissions, Catalog, CatalogInterface} from '../catalog/t
 import {SpecVersion} from '../spec_versions.js';
 import {resolveSurfaceCatalog} from '../state/resolve-surface-catalog.js';
 import {SurfaceModel} from '../state/surface-model.js';
+import {clearPendingResult, markPendingResult, pendingResultOf} from './pending-results.js';
 import {IndexApi, SYSTEM_FUNCTIONS} from '../v1_0/functions/system_functions.js';
 import {
   isInvalidFunctionCallError,
@@ -390,6 +392,16 @@ function defineOwn(target: Record<string, unknown>, key: string, value: unknown)
  * Prevents call stack exhaustion on deeply nested expression payloads.
  */
 export const MAX_DYNAMIC_VALUE_DEPTH = 1_000;
+
+/** A subscription to a dynamic value, from {@link DataContext.subscribeDynamicValue}. */
+export interface DynamicValueSubscription<V> extends DataSubscription<V> {
+  /**
+   * The in-flight result of the asynchronous function the value comes from,
+   * or `undefined` while none is in flight. Only tracked when the
+   * subscription was made with an `onPending` callback.
+   */
+  readonly pending: PromiseLike<unknown> | undefined;
+}
 
 /**
  * Scoped view of the main DataModel for resolving DynamicValues within a component hierarchy.
@@ -869,16 +881,21 @@ export class DataContext {
    * @template V Expected type of the resolved value.
    * @param value The DynamicValue or raw value to evaluate and observe.
    * @param onChange Callback fired whenever the evaluated result changes.
-   * @returns A subscription containing the current value and an `unsubscribe` method.
+   * @param onPending Callback fired when an asynchronous function the value comes from starts
+   *   or stops waiting for its result. Omit it to skip that tracking.
+   * @returns A subscription containing the current value, the in-flight result, and an
+   *   `unsubscribe` method.
    */
   subscribeDynamicValue<V>(
     value: unknown,
     onChange: (value: V | undefined) => void,
-  ): DataSubscription<V> {
+    onPending?: (pending: PromiseLike<unknown> | undefined) => void,
+  ): DynamicValueSubscription<V> {
     const sig = this.resolveSignal<V>(value);
 
     let isSync = true;
     let currentValue = peekValue(sig);
+    let currentPending: PromiseLike<unknown> | undefined;
 
     const dispose = effect(() => {
       const val = getValue(sig);
@@ -887,14 +904,29 @@ export class DataContext {
         onChange(val);
       }
     });
+    let disposePending: (() => void) | undefined;
+    if (onPending) {
+      const pendingSig = pendingResultOf(sig);
+      disposePending = effect(() => {
+        const pending = getValue(pendingSig);
+        currentPending = pending;
+        if (!isSync) {
+          onPending(pending);
+        }
+      });
+    }
     isSync = false;
 
     return {
       get value() {
         return currentValue;
       },
+      get pending() {
+        return currentPending;
+      },
       unsubscribe: () => {
         dispose();
+        disposePending?.();
         sig.unsubscribe?.();
       },
     };
@@ -1100,6 +1132,7 @@ export class DataContext {
             // `peekValue` is untracked so the outer effect does not subscribe
             // to `res`; the forwarding effect owns that subscription.
             setValue(resultSig, peekValue(res));
+            clearPendingResult(resultSig);
             innerUnsubscribe = effect(() => {
               setValue(resultSig, getValue(res));
             });
@@ -1119,11 +1152,13 @@ export class DataContext {
             }
           } else if (res instanceof FailedArgument) {
             markFailed();
+            clearPendingResult(resultSig);
             setValue(
               resultSig,
               (keepPending ? res : this.atLeastV10 ? null : undefined) as V | undefined,
             );
           } else {
+            clearPendingResult(resultSig);
             setValue(resultSig, res);
           }
         } catch (e: unknown) {
@@ -1724,16 +1759,22 @@ export class DataContext {
     abortSignal?: AbortSignal,
     onFailure?: () => void,
   ): void {
+    // A later evaluation of the same signal replaces this record; a stale
+    // completion below leaves it alone.
+    markPendingResult(sig, pending);
     Promise.resolve(pending).then(
       value => {
         if (abortSignal?.aborted || this.surface?.disposed) return;
-        if (value instanceof FailedArgument) {
-          setValue(sig, (this.atLeastV10 ? null : undefined) as V | undefined);
-        } else if (isSignal(value) && abortSignal) {
-          this.forwardSignal(sig, value, abortSignal);
-        } else {
-          setValue(sig, (isSignal(value) ? peekValue(value) : value) as V);
-        }
+        batchWrite(() => {
+          if (value instanceof FailedArgument) {
+            setValue(sig, (this.atLeastV10 ? null : undefined) as V | undefined);
+          } else if (isSignal(value) && abortSignal) {
+            this.forwardSignal(sig, value, abortSignal);
+          } else {
+            setValue(sig, (isSignal(value) ? peekValue(value) : value) as V);
+          }
+          clearPendingResult(sig);
+        });
       },
       (e: unknown) => {
         if (abortSignal?.aborted || this.surface?.disposed) return;
@@ -1741,7 +1782,10 @@ export class DataContext {
         const cancelled = isCancellation(e);
         if (!cancelled) onFailure?.();
         this.dispatchExpressionError(e, name);
-        setValue(sig, (!cancelled && this.atLeastV10 ? null : undefined) as V | undefined);
+        batchWrite(() => {
+          setValue(sig, (!cancelled && this.atLeastV10 ? null : undefined) as V | undefined);
+          clearPendingResult(sig);
+        });
       },
     );
   }

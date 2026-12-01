@@ -728,6 +728,8 @@ export class NodeResolver<
             record.behavior,
             modelProps ?? {},
             record.node.context.dataContext,
+            [],
+            path => record.binder?.pendingAt(path),
           ) as NodeProps)
         : next;
 
@@ -826,6 +828,8 @@ function wrapDynamicValues(
   behavior: BehaviorNode,
   raw: unknown,
   dataContext: DataContext,
+  path: readonly string[],
+  pendingAt: (path: readonly string[]) => PromiseLike<unknown> | undefined,
 ): unknown {
   if (isComponentNode(value)) {
     return value;
@@ -837,14 +841,20 @@ function wrapDynamicValues(
         raw && typeof raw === 'object' && !Array.isArray(raw)
           ? (raw as Record<string, unknown>)
           : undefined;
-      const path =
+      const dataPath =
         rawRecord && typeof rawRecord[bindingKey] === 'string' && !('componentId' in rawRecord)
           ? (rawRecord[bindingKey] as string)
           : undefined;
-      if (path === undefined) {
-        return new ResolvedBinding(value);
+      const pending = pendingAt(path);
+      if (dataPath === undefined) {
+        return new ResolvedBinding(value, pending);
       }
-      return new WritableBinding(value, newValue => dataContext.set(path, newValue), path);
+      return new WritableBinding(
+        value,
+        newValue => dataContext.set(dataPath, newValue),
+        dataPath,
+        pending,
+      );
     }
     case 'ARRAY': {
       if (!Array.isArray(value)) {
@@ -852,7 +862,14 @@ function wrapDynamicValues(
       }
       const rawItems = Array.isArray(raw) ? raw : [];
       return value.map((item, index) =>
-        wrapDynamicValues(item, behavior.element, rawItems[index], dataContext),
+        wrapDynamicValues(
+          item,
+          behavior.element,
+          rawItems[index],
+          dataContext,
+          [...path, String(index)],
+          pendingAt,
+        ),
       );
     }
     case 'OBJECT': {
@@ -887,7 +904,14 @@ function wrapDynamicValues(
         const childBehavior = Object.hasOwn(behavior.shape, key)
           ? behavior.shape[key]
           : (behavior.catchall ?? {type: 'STATIC'});
-        out[key] = wrapDynamicValues(item, childBehavior, rawRecord[key], dataContext);
+        out[key] = wrapDynamicValues(
+          item,
+          childBehavior,
+          rawRecord[key],
+          dataContext,
+          [...path, key],
+          pendingAt,
+        );
       }
       // The binder guarantees every dynamic property a setter even when the
       // payload omits it. Represent an omitted one as a read-only binding of
