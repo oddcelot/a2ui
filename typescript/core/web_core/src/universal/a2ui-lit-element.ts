@@ -36,6 +36,7 @@ import {ResolvedBinding} from '../resolution/resolved-binding.js';
 import {type ComponentId} from '../types/common-types.js';
 import {A2uiController} from './a2ui-controller.js';
 import {dispatchA2uiElementConnected} from './element_connected_event.js';
+import {requestA2uiFallback} from './fallback_request.js';
 import {
   type CheckableResolvedProps,
   hasValidationErrors,
@@ -117,6 +118,7 @@ export abstract class A2uiLitElement<
   private _controllerContext?: ComponentContext;
   private _controllerNode?: ComponentNode;
   private fallbackDomId?: string;
+  private readonly fallbackViews = new WeakMap<ComponentNode, Element>();
   private readonly _hostAccessibility = new HostAccessibility(this);
 
   /**
@@ -412,10 +414,28 @@ export abstract class A2uiLitElement<
   protected renderNode(childRef?: ComponentNode | A2uiChildRef, customPath?: string) {
     const child = this.resolveChild(childRef, customPath);
     if (!child) return nothing;
-    if ('node' in child) return renderA2uiNode(child.node);
+    if ('node' in child) {
+      const fallback = this.fallbackFor(child.node);
+      return fallback ?? renderA2uiNode(child.node);
+    }
     const childContext = new ComponentContext(child.surface, child.componentId, child.path);
     const childCatalog: Catalog<WebComponentImplementation> = childContext.componentModel.catalog;
     return renderA2uiNode(childContext, childCatalog);
+  }
+
+  /**
+   * Returns the view a framework adapter supplies for a child node that cannot render (pending,
+   * unknown type or cyclic), or `undefined` when there is none. The request bubbles from this
+   * element, so the adapter around it decides; one view is kept per node, so re-renders keep it.
+   */
+  private fallbackFor(node: ComponentNode): Element | undefined {
+    if (!node.isPlaceholder || node.disposed || !this.isConnected) return undefined;
+    let element = this.fallbackViews.get(node);
+    if (!element) {
+      element = requestA2uiFallback(this, node, this.node?.type);
+      if (element) this.fallbackViews.set(node, element);
+    }
+    return element;
   }
 
   /**
@@ -472,17 +492,23 @@ export abstract class A2uiLitElement<
       componentId = childRef;
     }
 
-    if (!componentId || !surface.componentsModel?.get(componentId)) {
+    if (!componentId) {
       return undefined;
     }
 
     path = path ?? parentPath;
 
+    // Checked before the components model, so a child whose component has not
+    // arrived yet resolves to its placeholder node, which a fallback can stand in for.
     if (this.node) {
       const childNode = findChildNode(this.node, componentId, path);
       if (childNode) {
         return {node: childNode};
       }
+    }
+
+    if (!surface.componentsModel?.get(componentId)) {
+      return undefined;
     }
 
     return {surface, componentId, path};
