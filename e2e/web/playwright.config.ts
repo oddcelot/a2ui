@@ -17,7 +17,7 @@
 /**
  * The live pairs: each project is one shell talking to one test agent in one inference
  * format. The agents and the shells are started as web servers, one process each, and every
- * test runs against all four projects.
+ * test runs against every project.
  */
 
 import path from 'node:path';
@@ -108,6 +108,10 @@ export default defineConfig<PairOptions>({
     pair('python', 'lit', 'express'),
     pair('typescript', 'react', 'direct_json'),
     pair('typescript', 'react', 'express'),
+    pair('python', 'solid', 'direct_json'),
+    pair('python', 'solid', 'express'),
+    pair('typescript', 'solid', 'direct_json'),
+    pair('typescript', 'solid', 'express'),
   ],
   webServer: [
     pythonAgent('direct_json'),
