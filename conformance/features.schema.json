@@ -28,6 +28,7 @@
         "dart-agent",
         "lit-renderer",
         "react-renderer",
+        "solid-renderer",
         "angular-renderer",
         "flutter-renderer",
         "swiftui-renderer",
