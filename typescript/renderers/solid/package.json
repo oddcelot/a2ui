@@ -64,10 +64,12 @@
     "@eslint/js": "^10.0.1",
     "@solidjs/vite-plugin": "^3.0.1",
     "@solidjs/web": "^2.0.4",
+    "@types/js-yaml": "^4.0.9",
     "@types/node": "^25.9.3",
     "eslint": "^10.4.1",
     "eslint-config-prettier": "^10.1.8",
     "gts": "^7.0.0",
+    "js-yaml": "^4.3.0",
     "jsdom": "^29.1.1",
     "prettier": "^3.8.4",
     "solid-js": "^2.0.4",
@@ -140,7 +142,10 @@
         "src/**/*",
         "tests/**/*",
         "vite.config.ts",
-        "tsconfig.json"
+        "tsconfig.json",
+        "../../../conformance/core/accessibility.yaml",
+        "../../../conformance/core/adapter_conformance.yaml",
+        "../../../conformance/adapter/adapter_conformance_v0_9.yaml"
       ],
       "output": []
     },

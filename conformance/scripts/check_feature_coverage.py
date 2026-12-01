@@ -57,6 +57,8 @@ HARNESS_ALIASES: dict[str, frozenset[str]] = {
     "lit": frozenset({"lit-renderer", "lit"}),
     "react-renderer": frozenset({"react-renderer", "react"}),
     "react": frozenset({"react-renderer", "react"}),
+    "solid-renderer": frozenset({"solid-renderer", "solid"}),
+    "solid": frozenset({"solid-renderer", "solid"}),
     "angular-renderer": frozenset({"angular-renderer", "angular"}),
     "angular": frozenset({"angular-renderer", "angular"}),
     "flutter-renderer": frozenset({"flutter-renderer", "flutter"}),

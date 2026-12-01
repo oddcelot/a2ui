@@ -139,7 +139,7 @@ jobs:
           uv run --project conformance python conformance/scripts/check_feature_coverage.py --manifest-dir "${{ runner.temp }}/a2ui-manifest" --harness web_core
       - name: Check adapter executed cases
         run: |
-          for h in lit react angular; do
+          for h in lit react angular solid; do
             uv run --project conformance python conformance/scripts/check_executed_cases.py \
               --manifest-dir "${{ runner.temp }}/a2ui-manifest" \
               --corpus adapter \

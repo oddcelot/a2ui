@@ -990,6 +990,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1000,6 +1001,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1010,6 +1012,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1021,6 +1024,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1032,6 +1036,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1043,6 +1048,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1054,6 +1060,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1064,6 +1071,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1075,6 +1083,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1082,6 +1091,8 @@
     lit-renderer: Skips validation_results_error_disables_warning_allows pending warning/info
       hints rendering.
     react-renderer: Skips validation_results_error_disables_warning_allows pending
+      warning/info hints rendering.
+    solid-renderer: Skips validation_results_error_disables_warning_allows pending
       warning/info hints rendering.
     angular-renderer: Skips validation_results_error_disables_warning_allows pending
       warning/info hints rendering.
@@ -1092,6 +1103,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1105,6 +1117,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1115,6 +1128,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1125,6 +1139,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1136,6 +1151,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1147,6 +1163,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1158,6 +1175,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1166,6 +1184,8 @@
     lit-renderer: adapter/markdown_subset.yaml runs against standalone markdown-it;
       Text component Markdown rendering is covered by renderer unit tests.
     react-renderer: adapter/markdown_subset.yaml runs against standalone markdown-it;
+      Text component Markdown rendering is covered by renderer unit tests.
+    solid-renderer: adapter/markdown_subset.yaml runs against standalone markdown-it;
       Text component Markdown rendering is covered by renderer unit tests.
     angular-renderer: adapter/markdown_subset.yaml runs against standalone markdown-it;
       Text component Markdown rendering is covered by renderer unit tests.
@@ -1177,6 +1197,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1187,6 +1208,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1197,6 +1219,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1207,6 +1230,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
 - id: F-RND-21
   title: View lifecycle teardown and Node onDestroyed / addCleanup resource release
@@ -1215,6 +1239,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1226,6 +1251,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1236,6 +1262,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1247,6 +1274,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1257,6 +1285,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1267,6 +1296,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1277,6 +1307,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1287,6 +1318,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1298,6 +1330,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1309,6 +1342,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1319,6 +1353,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
 - id: F-BP-11
   title: Idempotent customElements.define registration and tag conflict validation
@@ -1327,6 +1362,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
 - id: F-BP-12
   title: Light-DOM child slot projection across nested custom elements and framework
@@ -1336,6 +1372,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
 - id: F-BP-13
   title: Shared web Basic Catalog custom elements consumed across Lit, React, and
@@ -1345,6 +1382,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
 - id: F-BP-14
   title: Theme CSS custom properties and styling propagation across adapter boundaries
@@ -1353,6 +1391,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
 - id: F-BP-15
   title: Gallery application fixture rendering and interactive component verification
@@ -1361,6 +1400,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
@@ -1374,6 +1414,7 @@
   claimedBy:
     - lit-renderer
     - react-renderer
+    - solid-renderer
     - angular-renderer
     - flutter-renderer
     - swiftui-renderer
