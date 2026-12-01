@@ -493,7 +493,27 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@a2ui/solid@workspace:typescript/renderers/solid":
+"@a2ui/solid-explorer@workspace:typescript/renderers/solid/a2ui_explorer":
+  version: 0.0.0-use.local
+  resolution: "@a2ui/solid-explorer@workspace:typescript/renderers/solid/a2ui_explorer"
+  dependencies:
+    "@a2ui/catalog-mcp": "workspace:*"
+    "@a2ui/markdown-it": "workspace:*"
+    "@a2ui/solid": "workspace:*"
+    "@a2ui/web_core": "workspace:*"
+    "@solidjs/vite-plugin": "npm:^3.0.1"
+    "@solidjs/web": "npm:^2.0.4"
+    eslint: "npm:^10.4.1"
+    prettier: "npm:^3.8.4"
+    solid-js: "npm:^2.0.4"
+    typescript: "npm:6.0.3"
+    vite: "npm:^8.0.16"
+    wireit: "npm:^0.15.0-pre.2"
+    zod: "npm:^3.25.76"
+  languageName: unknown
+  linkType: soft
+
+"@a2ui/solid@workspace:*, @a2ui/solid@workspace:typescript/renderers/solid":
   version: 0.0.0-use.local
   resolution: "@a2ui/solid@workspace:typescript/renderers/solid"
   dependencies:

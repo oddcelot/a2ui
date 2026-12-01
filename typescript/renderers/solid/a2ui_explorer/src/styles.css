@@ -1,0 +1,228 @@
+/*
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/* The page, as in the React explorer's index.css. */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+/* Fallbacks the explorer passes to A2uiSurface. */
+.fallback {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+
+.fallback .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.fallback--pending {
+  color: #94a3b8;
+  background: repeating-linear-gradient(-45deg, #1e293b, #1e293b 6px, #334155 6px, #334155 12px);
+}
+
+.fallback--error {
+  color: #fca5a5;
+  background: #7f1d1d;
+  border: 1px solid #b91c1c;
+}
+
+/* Solid demo components. */
+.demo-preview {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.demo-preview__label {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.demo-preview__loading {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.demo-badge {
+  margin-left: 6px;
+  background-color: #064e3b;
+  color: #34d399;
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.demo-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.demo-rating__label {
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.demo-rating__stars {
+  white-space: nowrap;
+}
+
+.demo-rating__star {
+  border: 0;
+  background: none;
+  padding: 0 2px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #475569;
+}
+
+.demo-rating__star[aria-pressed='true'] {
+  color: #38bdf8;
+}
+
+.demo-link {
+  align-self: flex-start;
+  white-space: nowrap;
+  background: #38bdf8;
+  color: #0f172a;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.demo-link:hover {
+  background: #7dd3fc;
+}
+
+.demo-link:disabled {
+  background: #475569;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Custom components of the v0.9 Native Grid example, as in the React explorer's custom-grid.css. */
+.custom-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 2px dashed #818cf8;
+  border-radius: 12px;
+  background-color: #1e293b;
+  color: #f8fafc;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.custom-grid__header {
+  border-bottom: 1px solid #334155;
+  padding-bottom: 8px;
+}
+
+.custom-grid__header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #c7d2fe;
+}
+
+.custom-grid__header p {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.custom-grid__cells {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 1fr);
+  gap: 16px;
+  min-height: 240px;
+}
+
+@media (max-width: 600px) {
+  .custom-grid__cells {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+}
+
+.custom-grid__cell {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background-color: #0f172a;
+  padding: 12px;
+  min-height: 100px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.custom-grid__cell--empty {
+  border-style: dashed;
+  background-color: #1e293b;
+  justify-content: center;
+  align-items: center;
+}
+
+.custom-grid__badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #a5b4fc;
+  margin-bottom: 8px;
+}
+
+.custom-grid__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.custom-grid__placeholder {
+  color: #94a3b8;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+/* As the React explorer's custom slider. */
+.custom-slider {
+  padding: 10px;
+  border: 1px dashed blue;
+  border-radius: 4px;
+}
+
+.custom-slider input {
+  width: 100%;
+}
