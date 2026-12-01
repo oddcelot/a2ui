@@ -242,8 +242,11 @@ __metadata:
     "@a2a-js/sdk": "npm:^0.3.13"
     "@a2ui/lit": "workspace:*"
     "@a2ui/react": "workspace:*"
+    "@a2ui/solid": "workspace:*"
     "@a2ui/web_core": "workspace:*"
     "@playwright/test": "npm:1.58.1"
+    "@solidjs/vite-plugin": "npm:^3.0.1"
+    "@solidjs/web": "npm:^2.0.4"
     "@types/js-yaml": "npm:^4.0.9"
     "@types/node": "npm:^25.9.3"
     "@types/react": "npm:^19.2.17"
@@ -257,6 +260,7 @@ __metadata:
     prettier: "npm:^3.8.4"
     react: "npm:^19.2.7"
     react-dom: "npm:^19.2.7"
+    solid-js: "npm:^2.0.4"
     typescript: "npm:5.9.3"
     vite: "npm:^8.0.16"
     vitest: "npm:^4.1.8"
@@ -508,6 +512,28 @@ __metadata:
     solid-js: "npm:^2.0.4"
     typescript: "npm:6.0.3"
     vite: "npm:^8.0.16"
+    wireit: "npm:^0.15.0-pre.2"
+    zod: "npm:^3.25.76"
+  languageName: unknown
+  linkType: soft
+
+"@a2ui/solid-shell@workspace:samples/client/solid/shell":
+  version: 0.0.0-use.local
+  resolution: "@a2ui/solid-shell@workspace:samples/client/solid/shell"
+  dependencies:
+    "@a2a-js/sdk": "npm:^0.3.13"
+    "@a2ui/markdown-it": "workspace:*"
+    "@a2ui/solid": "workspace:*"
+    "@a2ui/web_core": "workspace:*"
+    "@solidjs/vite-plugin": "npm:^3.0.1"
+    "@solidjs/web": "npm:^2.0.4"
+    eslint: "npm:^10.4.1"
+    jsdom: "npm:^29.1.1"
+    prettier: "npm:^3.8.4"
+    solid-js: "npm:^2.0.4"
+    typescript: "npm:6.0.3"
+    vite: "npm:^8.0.16"
+    vitest: "npm:^4.1.8"
     wireit: "npm:^0.15.0-pre.2"
     zod: "npm:^3.25.76"
   languageName: unknown

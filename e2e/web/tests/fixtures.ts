@@ -38,7 +38,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 export const repoRoot = path.resolve(here, '..', '..', '..');
 
 export type Format = 'direct_json' | 'express';
-export type ShellName = 'lit' | 'react';
+export type ShellName = 'lit' | 'react' | 'solid';
 export type AgentName = 'python' | 'typescript';
 
 /** What a project passes through `use`. */

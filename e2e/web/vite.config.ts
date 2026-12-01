@@ -16,17 +16,26 @@
 
 import {fileURLToPath} from 'node:url';
 
+import solid from '@solidjs/vite-plugin';
 import react from '@vitejs/plugin-react';
 import {defineConfig} from 'vite';
 
-/** Builds the two shells as one static site: `/lit.html` and `/react.html`. */
+/** Solid's JSX: the Solid shell, and the preserved-JSX build of `@a2ui/solid`. */
+const SOLID_JSX = [/\/src\/solid-shell\.tsx$/, /\/renderers\/solid\/dist\/source\/.*\.jsx$/];
+
+/**
+ * Builds the three shells as one static site: `/lit.html`, `/react.html` and `/solid.html`.
+ *
+ * Each JSX plugin compiles only its own shell's files.
+ */
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react({exclude: [...SOLID_JSX, /\/node_modules\//]}), solid({include: SOLID_JSX})],
   build: {
     rollupOptions: {
       input: {
         lit: fileURLToPath(new URL('./lit.html', import.meta.url)),
         react: fileURLToPath(new URL('./react.html', import.meta.url)),
+        solid: fileURLToPath(new URL('./solid.html', import.meta.url)),
       },
     },
   },

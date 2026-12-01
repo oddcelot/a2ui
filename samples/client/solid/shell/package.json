@@ -1,0 +1,87 @@
+{
+  "name": "@a2ui/solid-shell",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A2UI Solid Shell: the restaurant finder sample rendered with @a2ui/solid",
+  "type": "module",
+  "scripts": {
+    "dev": "wireit",
+    "build": "wireit",
+    "preview": "vite preview",
+    "test": "wireit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --ignore-path ../../../../.prettierignore --write .",
+    "format:check": "prettier --ignore-path ../../../../.prettierignore --check .",
+    "clean": "wireit"
+  },
+  "wireit": {
+    "_build-deps": {
+      "dependencies": [
+        "../../../../typescript/renderers/solid:build",
+        "../../../../typescript/renderers/markdown-it:build"
+      ]
+    },
+    "dev": {
+      "command": "vite",
+      "service": true,
+      "dependencies": [
+        "_build-deps"
+      ]
+    },
+    "build": {
+      "command": "tsc --noEmit && vite build",
+      "dependencies": [
+        "_build-deps"
+      ],
+      "files": [
+        "src/**/*",
+        "tests/**/*",
+        "index.html",
+        "tsconfig.json",
+        "vite.config.ts"
+      ],
+      "output": [
+        "dist/**"
+      ]
+    },
+    "test": {
+      "command": "vitest run",
+      "dependencies": [
+        "_build-deps"
+      ],
+      "files": [
+        "src/**/*",
+        "tests/**/*",
+        "tsconfig.json",
+        "vite.config.ts"
+      ],
+      "output": []
+    },
+    "clean": {
+      "command": "rm -rf dist .wireit"
+    }
+  },
+  "dependencies": {
+    "@a2a-js/sdk": "^0.3.13",
+    "@a2ui/markdown-it": "workspace:*",
+    "@a2ui/solid": "workspace:*",
+    "@a2ui/web_core": "workspace:*",
+    "@solidjs/web": "^2.0.4",
+    "solid-js": "^2.0.4",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.1",
+    "eslint": "^10.4.1",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.8.4",
+    "typescript": "6.0.3",
+    "vite": "^8.0.16",
+    "vitest": "^4.1.8",
+    "wireit": "^0.15.0-pre.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
