@@ -28,8 +28,14 @@ export class ResolvedBinding<T> {
    * Creates a new `ResolvedBinding` instance.
    *
    * @param value The resolved snapshot value.
+   * @param pending The in-flight result of the asynchronous function the value
+   *   comes from, while it is in flight. `value` keeps the previous result (or
+   *   `undefined` before the first one) until it settles.
    */
-  constructor(readonly value: T) {}
+  constructor(
+    readonly value: T,
+    readonly pending?: PromiseLike<unknown>,
+  ) {}
 }
 
 /**
@@ -42,14 +48,16 @@ export class WritableBinding<T> extends ResolvedBinding<T> {
    * @param value Current snapshot value.
    * @param set Setter callback to update the underlying model.
    * @param path Authored data path.
+   * @param pending The in-flight result, as on {@link ResolvedBinding}.
    */
   constructor(
     value: T,
     readonly set: (value: T) => void,
     /** Authored data path before scope resolution. */
     readonly path: string,
+    pending?: PromiseLike<unknown>,
   ) {
-    super(value);
+    super(value, pending);
   }
 }
 
@@ -67,7 +75,7 @@ export function isWritable<T>(binding: ResolvedBinding<T>): binding is WritableB
  * Compares two bindings for equivalence during change detection.
  *
  * Returns true if both bindings have identical writability, write destination path,
- * and structurally equal snapshot values.
+ * in-flight result, and structurally equal snapshot values.
  *
  * @param a First binding.
  * @param b Second binding.
@@ -78,6 +86,9 @@ export function sameBinding(a: ResolvedBinding<unknown>, b: ResolvedBinding<unkn
     return false;
   }
   if (isWritable(a) && isWritable(b) && a.path !== b.path) {
+    return false;
+  }
+  if (a.pending !== b.pending) {
     return false;
   }
   return valueEquals(a.value, b.value);

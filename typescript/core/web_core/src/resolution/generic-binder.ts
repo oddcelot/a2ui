@@ -1272,6 +1272,8 @@ export function getSafeChildList<T = unknown>(value: unknown): T[] {
 export class GenericBinder<T> {
   private dataListeners: (() => void)[] = [];
   private propsListeners: ((props: T) => void)[] = [];
+  /** In-flight asynchronous results of dynamic values, by property path. */
+  private pendingResults = new Map<string, PromiseLike<unknown>>();
   /** Snapshot of currently resolved properties. */
   private currentProps: Partial<T> = {};
   private compUnsub?: () => void;
@@ -1337,6 +1339,7 @@ export class GenericBinder<T> {
   private rebuildAllBindings() {
     this.dataListeners.forEach(l => l());
     this.dataListeners = [];
+    this.pendingResults.clear();
 
     const props = this.context.componentModel.properties;
 
@@ -1363,12 +1366,23 @@ export class GenericBinder<T> {
     isBoolean?: boolean,
   ): unknown {
     const coerce = isBoolean ? coerceDynamicBoolean : (v: unknown) => v;
-    const bound = this.context.dataContext.subscribeDynamicValue(value, newVal => {
-      this.updateDeepValue(path, coerce(newVal));
-      this.notify();
-    });
+    const pathKey = pendingPathKey(path);
+    const bound = this.context.dataContext.subscribeDynamicValue(
+      value,
+      newVal => {
+        this.updateDeepValue(path, coerce(newVal));
+        this.notify();
+      },
+      isSync
+        ? undefined
+        : pending => {
+            this.setPendingResult(pathKey, pending);
+            this.notify();
+          },
+    );
 
     if (!isSync) {
+      this.setPendingResult(pathKey, bound.pending);
       this.dataListeners.push(() => bound.unsubscribe());
     } else {
       bound.unsubscribe();
@@ -1864,6 +1878,7 @@ export class GenericBinder<T> {
    */
   dispose() {
     this.actionClosures.clear();
+    this.pendingResults.clear();
     if (!this.isConnected) return;
     this.isConnected = false;
     this.dataListeners.forEach(l => l());
@@ -1876,6 +1891,26 @@ export class GenericBinder<T> {
 
   private notify() {
     this.propsListeners.forEach(l => l(this.currentProps as T));
+  }
+
+  private setPendingResult(pathKey: string, pending: PromiseLike<unknown> | undefined) {
+    if (pending) {
+      this.pendingResults.set(pathKey, pending);
+    } else {
+      this.pendingResults.delete(pathKey);
+    }
+  }
+
+  /**
+   * Returns the in-flight result of the asynchronous function the dynamic
+   * value at `path` comes from, or `undefined` while none is in flight. The
+   * resolved value at `path` keeps its previous result until it settles.
+   *
+   * @param path Property path, as the keys and indexes from the props root.
+   * @returns The in-flight result, if any.
+   */
+  pendingAt(path: readonly string[]): PromiseLike<unknown> | undefined {
+    return this.pendingResults.get(pendingPathKey(path));
   }
 
   /**
@@ -1906,6 +1941,10 @@ export class GenericBinder<T> {
   get snapshot() {
     return this.currentProps as T;
   }
+}
+
+function pendingPathKey(path: readonly string[]): string {
+  return JSON.stringify(path);
 }
 
 /**
