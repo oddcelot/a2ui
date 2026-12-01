@@ -1,0 +1,151 @@
+{
+  "name": "@a2ui/solid",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "Solid 2 renderer for A2UI (Agent-to-User Interface)",
+  "homepage": "https://a2ui.org/",
+  "repository": {
+    "directory": "typescript/renderers/solid",
+    "type": "git",
+    "url": "git+https://github.com/a2ui-project/a2ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/a2ui-project/a2ui/issues"
+  },
+  "keywords": [
+    "a2ui",
+    "solid",
+    "solid-js",
+    "ai",
+    "agent",
+    "ui",
+    "renderer"
+  ],
+  "type": "module",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "solid": "./dist/source/index.js",
+      "default": "./dist/index.js"
+    },
+    "./v0_9": {
+      "types": "./dist/types/v0_9/index.d.ts",
+      "solid": "./dist/source/v0_9/index.js",
+      "default": "./dist/v0_9/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "wireit",
+    "build:source": "wireit",
+    "build:bundle": "wireit",
+    "test": "wireit",
+    "test:watch": "vitest",
+    "typecheck": "wireit",
+    "lint": "eslint src tests",
+    "lint:fix": "eslint src tests --fix",
+    "format": "prettier --ignore-path ../../../.prettierignore --write .",
+    "format:check": "prettier --ignore-path ../../../.prettierignore --check .",
+    "clean": "wireit"
+  },
+  "dependencies": {
+    "@a2ui/web_core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@solidjs/web": "^2.0.4",
+    "solid-js": "^2.0.4",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@solidjs/web": "^2.0.4",
+    "@types/node": "^25.9.3",
+    "eslint": "^10.4.1",
+    "eslint-config-prettier": "^10.1.8",
+    "gts": "^7.0.0",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.8.4",
+    "solid-js": "^2.0.4",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.61.0",
+    "vite": "^8.0.16",
+    "vitest": "^4.1.8",
+    "wireit": "^0.15.0-pre.2",
+    "zod": "^3.25.76"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "wireit": {
+    "build": {
+      "dependencies": [
+        "build:source",
+        "build:bundle"
+      ]
+    },
+    "build:source": {
+      "command": "tsc -p tsconfig.build.json",
+      "dependencies": [
+        "../../core/web_core:build"
+      ],
+      "files": [
+        "src/**/*",
+        "tsconfig.json",
+        "tsconfig.build.json"
+      ],
+      "output": [
+        "dist/source/**",
+        "dist/types/**"
+      ]
+    },
+    "build:bundle": {
+      "command": "vite build",
+      "dependencies": [
+        "../../core/web_core:build"
+      ],
+      "files": [
+        "src/**/*",
+        "vite.config.ts",
+        "tsconfig.json"
+      ],
+      "output": [
+        "dist/index.js",
+        "dist/v0_9/**",
+        "dist/chunks/**"
+      ]
+    },
+    "typecheck": {
+      "command": "tsc --noEmit",
+      "dependencies": [
+        "../../core/web_core:build"
+      ],
+      "files": [
+        "src/**/*",
+        "tests/**/*",
+        "tsconfig.json"
+      ],
+      "output": []
+    },
+    "test": {
+      "command": "vitest run",
+      "dependencies": [
+        "typecheck"
+      ],
+      "files": [
+        "src/**/*",
+        "tests/**/*",
+        "vite.config.ts",
+        "tsconfig.json"
+      ],
+      "output": []
+    },
+    "clean": {
+      "command": "rm -rf dist .wireit"
+    }
+  }
+}
